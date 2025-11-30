@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+h1 {
+    text-align: center;
+    padding: 30px 20px 10px;
+    color: #444;
+    font-size: 2.8rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 70vh;
+    min-height: 500px;
+    gap: 0;
+}
+
+.quadrant {
+    padding: 20px;
+    position: relative;
+    border: 2px solid #fff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow-y: auto;
+}
+
+.quadrant:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.q1 { background: #ff6b6b; }      /* Do First - Red */
+.q2 { background: #4ecdc4; }      /* Schedule - Teal */
+.q3 { background: #f7b731; }      /* Delegate - Yellow */
+.q4 { background: #a29bfe; }      /* Delete - Purple */
+
+.quadrant h2 {
+    font-size: 1.5rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.quadrant h2 span {
+    font-size: 0.9rem;
+    display: block;
+    opacity: 0.9;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.tasks {
+    min-height: 100px;
+}
+
+.task {
+    background: rgba(255,255,255,0.9);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: move;
+    user-select: none;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.task:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.task.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+}
+
+.task .delete {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.task:hover .delete {
+    opacity: 1;
+}
+
+.add-task {
+    padding: 20px;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+#taskInput {
+    padding: 14px 18px;
+    width: 70%;
+    max-width: 500px;
+    border: 2px solid #ddd;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+#taskInput:focus {
+    border-color: #667eea;
+}
+
+#addBtn {
+    padding: 14px 30px;
+    margin-left: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#addBtn:hover {
+    background: #5a6fd8;
+}
+
+.instructions {
+    text-align: center;
+    padding: 15px;
+    background: #f1f2f6;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .matrix {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 1fr);
+        height: auto;
+        min-height: 800px;
+    }
+    
+    #taskInput {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    #addBtn {
+        margin-left: 0;
+    }
+}

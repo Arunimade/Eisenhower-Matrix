@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eisenhower Matrix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Eisenhower Matrix</h1>
+        <p class="subtitle">Prioritize tasks by urgency and importance</p>
+
+        <div class="matrix">
+            <!-- Quadrant 1: Urgent & Important -->
+            <div class="quadrant q1" data-quadrant="1">
+                <h2>Do First<br><span>(Urgent & Important)</span></h2>
+                <div class="tasks" id="quadrant-1"></div>
+            </div>
+
+            <!-- Quadrant 2: Not Urgent & Important -->
+            <div class="quadrant q2" data-quadrant="2">
+                <h2>Schedule<br><span>(Important, Not Urgent)</span></h2>
+                <div class="tasks" id="quadrant-2"></div>
+            </div>
+
+            <!-- Quadrant 3: Urgent & Not Important -->
+            <div class="quadrant q3" data-quadrant="3">
+                <h2>Delegate<br><span>(Urgent, Not Important)</span></h2>
+                <div class="tasks" id="quadrant-3"></div>
+            </div>
+
+            <!-- Quadrant 4: Not Urgent & Not Important -->
+            <div class="quadrant q4" data-quadrant="4">
+                <h2>Delete / Later<br><span>(Not Urgent, Not Important)</span></h2>
+                <div class="tasks" id="quadrant-4"></div>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Enter a new task..." autocomplete="off">
+            <button id="addBtn">Add Task</button>
+        </div>
+
+        <div class="instructions">
+            <p><strong>How to use:</strong> Click on a quadrant after typing a task to place it there, or drag & drop existing tasks.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
